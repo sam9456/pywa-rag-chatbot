@@ -35,7 +35,7 @@ def setup_chromadb():
     # First, download and process docs
     logger.info("Step 1: Downloading PyWA documentation...")
     try:
-        from setup.download_docs import PyWADocsDownloader
+        from download_docs import PyWADocsDownloader
         downloader = PyWADocsDownloader()
         if not downloader.process_key_pages():
             logger.error("Failed to download documentation")
@@ -47,7 +47,7 @@ def setup_chromadb():
     # Process the docs into chunks
     logger.info("Step 2: Processing documents into chunks...")
     try:
-        from setup.process_docs import DocumentProcessor
+        from process_docs import DocumentProcessor
         processor = DocumentProcessor(
             raw_docs_dir="data/raw_docs",
             processed_docs_dir="data/processed_docs"
